@@ -27,3 +27,6 @@ but if you only wanted a `Logger`, you could put this:
 public void Init(object thisWillBeNull, Logger logger)
 ```
 Any unrecognized types will just be passed as their default value (given by `default(Type)`).
+
+### Additional Libraries
+This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437.

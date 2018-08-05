@@ -1,1 +1,5 @@
-Welcome to the BeatSaber-IPA-Reloaded wiki!
+Welcome to the IPA-Reloaded wiki!
+
+**Users:** All you need to know is in [`Readme.md`](https://github.com/nike4613/IPA-Reloaded/blob/master/README.md).
+
+**Modders:** See [Developing](#).

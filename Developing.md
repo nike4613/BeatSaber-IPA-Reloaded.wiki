@@ -1,5 +1,5 @@
 ## Developing for IPA
-This is quite similar to normal IPA (and supports standard IPA plugins, though not for long), however it is recommended that you inherit `IBeatSaberPlugin` instead of `IPlugin` and `IEnhancedBeatSaberPlugin` instead of `IEnhancedPlugin`. This variant sport a couple of changes.
+This is quite similar to normal IPA (and supports standard IPA plugins, though not for long), however it is recommended that you inherit `IBeatSaberPlugin` instead of `IPlugin` and `IEnhancedBeatSaberPlugin` instead of `IEnhancedPlugin`. This variant sports a couple of changes.
 
 1. Instead of referencing `IllusionPlugin`, you now reference `IPA.Loader`. Everything formerly in both `IllusionPlugin` and `IllusionInjector` is now in this one file. The root namespace is now `IPA`. The loader WILL fix references, but that is probably temporary until this is fully adopted as the standard for Beat Saber.
 2. The old level change events were replaced with 

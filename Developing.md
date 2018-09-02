@@ -1,13 +1,14 @@
 ## Developing for IPA
-This is quite similar to normal IPA (and supports standard IPA plugins), however it is recommended that you inherit `IBeatSaberPlugin` instead of `IPlugin` or `IEnhancedBeatSaberPlugin` instead of `IEnhancedPlugin`. The Beat Saber variants sport a couple of changes.
+This is quite similar to normal IPA (and supports standard IPA plugins, though not for long), however it is recommended that you inherit `IBeatSaberPlugin` instead of `IPlugin` and `IEnhancedBeatSaberPlugin` instead of `IEnhancedPlugin`. This variant sport a couple of changes.
 
-1. The old level change events were replaced with 
+1. Instead of referencing `IllusionPlugin`, you now reference `IPA.Loader`. Everything formerly in both `IllusionPlugin` and `IllusionInjector` is now in this one file. The root namespace is now `IPA`. The loader WILL fix references, but that is probably temporary until this is fully adopted as the standard for Beat Saber.
+2. The old level change events were replaced with 
 ```csharp
 public void OnActiveSceneChanged(Scene prevScene, Scene nextScene);
 public void OnSceneLoaded(Scene scene, LoadSceneMode sceneMode);
 public void OnSceneUnloaded(Scene scene);
 ```
-2. The inclusion of `public ModsaberModInfo ModInfo {get;}`. This allows your mod to tell IPA what to look for on [Modsaber.ML](https://www.modsaber.ml/) when trying to update it. Here is an example property definition: 
+3. The inclusion of `public ModsaberModInfo ModInfo { get; }`. This allows your mod to tell IPA what to look for on [Modsaber.ML](https://www.modsaber.ml/) when trying to update it. Here is an example property definition: 
 ```csharp
 public ModsaberModInfo ModInfo => new ModsaberModInfo
 {
@@ -29,10 +30,10 @@ public void Init(object thisWillBeNull, Logger logger)
 Any unrecognized types will just be passed as their default value (given by `default(Type)`).
 
 ### Additional Libraries
-This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](https://github.com/pardeike/Harmony), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437. 
+This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](/pardeike/Harmony), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437. 
 
 All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
 
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 
 
-Take a look at [this file](https://github.com/nike4613/BeatSaber-IPA-Reloaded/blob/master/MSBuildTasks/AssemblyRenameTask.cs#L45) to see what kind of process works for this.
+Take a look at [this file](/nike4613/BeatSaber-IPA-Reloaded/blob/master/MSBuildTasks/AssemblyRenameTask.cs) to see what kind of process works for this.

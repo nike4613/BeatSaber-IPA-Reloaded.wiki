@@ -13,11 +13,11 @@ public void OnSceneUnloaded(Scene scene);
 public ModsaberModInfo ModInfo => new ModsaberModInfo
 {
     InternalName = "exampleplugin",
-    CurrentVersion = new Version(0,0,0)
+    CurrentVersion = "0.0.0"
 };
 ```
 
-Your plugin can also ask for a `Logger` or `IModPrefs` object by using them as types in the argument list for an `Init()` method. Ordering and name doesn't matter, and `Init()` can be omitted.
+Your plugin can also ask for a `Logger`, `IModPrefs`, or `IConfigProvider` object by using them as types in the argument list for an `Init()` method. Ordering and name doesn't matter, and `Init()` can be omitted.
 
 For example, if you wanted a `Logger` and `IModPrefs` you could define `Init()` as 
 ```csharp
@@ -30,7 +30,7 @@ public void Init(object thisWillBeNull, Logger logger)
 Any unrecognized types will just be passed as their default value (given by `default(Type)`).
 
 ### Additional Libraries
-This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](/pardeike/Harmony), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437. 
+This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](/pardeike/Harmony), [`SemVer`](/adamreeve/semver.net), [`Mono.Cecil`](/jbevain/cecil), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437, and `Microsoft.CSharp.dll`. 
 
 All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
 

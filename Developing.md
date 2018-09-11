@@ -34,6 +34,8 @@ This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic
 
 All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
 
+Any native library should be placed in `Libs\Native` for it to be loaded correctly.
+
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 
 
 Take a look at [this file](/nike4613/BeatSaber-IPA-Reloaded/blob/master/MSBuildTasks/AssemblyRenameTask.cs) to see what kind of process works for this.

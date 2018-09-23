@@ -32,7 +32,7 @@ Any unrecognized types will just be passed as their default value (given by `def
 ### Additional Libraries
 This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](/pardeike/Harmony), [`SemVer`](/adamreeve/semver.net), [`Mono.Cecil`](/jbevain/cecil), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437, and `Microsoft.CSharp.dll`. 
 
-All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
+All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. Libraries may be put in subdirectories, however this is only recommended for additional modules that are part of your plugin, and not 3rd party libraries. Names must be unique among all subdirectories and the root. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
 
 Any native library should be placed in `Libs\Native` for it to be loaded correctly.
 

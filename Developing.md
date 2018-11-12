@@ -39,3 +39,13 @@ Any native library should be placed in `Libs\Native` for it to be loaded correct
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 
 
 Take a look at [this file](/nike4613/BeatSaber-IPA-Reloaded/blob/master/MSBuildTasks/AssemblyRenameTask.cs) to see what kind of process works for this.
+
+## Debugging
+
+In `UserData/modprefs.ini`, after one run of BSIPA there will be an `[IPA]` section that looks something like this:
+```ini
+[IPA]
+PrintDebug=0
+DebugShowCallSource=0
+```
+When `PrintDebug` is `1`, all debug messages are printed to the console as well as logged. When `DebugShowCallSource` is `1`, any call to `Logger.Debug` (and NOT `Logger.Log(LogLevel.Debug, ...)`) will print and log the method that it was called from in addition to the message.

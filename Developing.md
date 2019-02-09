@@ -74,4 +74,4 @@ BSIPA's config has moved to `UserData/Beat Saber IPA.json`. It should look somet
 ```
 When `ShowDebug` is enabled, all Debug messages will be printed to the console. When `ShowCallSource` is enabled, any call to `Logger.Debug` (and NOT `Logger.Log(LogLevel.Debug, ...)`) will print and log the method that it was called from in addition to the message.
 
-In addition, if you provide the command line option `--mono-debug` you can enable the soft debugger, which you can attach to with MonoDevelop. With the addition of `--server` it acts as a ebigging server, instead of a client.
+In addition, if you provide the command line option `--mono-debug` you can enable the soft debugger, which you can attach to with MonoDevelop. With the addition of `--server` it acts as a ebigging server, instead of a client. For your code to be debuggable, it needs to have a PDB of the *same name*, just with `.dll` replaced with `.pdb`, and it needs to be in the portable PDB format.

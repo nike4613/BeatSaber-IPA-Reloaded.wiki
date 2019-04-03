@@ -60,7 +60,7 @@ Any native library should be placed in `Libs\Native` for it to be loaded correct
 
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 
 
-Take a look at [this file](https://github.com/nike4613/BeatSaber-IPA-Reloaded/blob/master/MSBuildTasks/AssemblyRenameTask.cs) to see what kind of process works for this.
+Take a look at [this file](https://github.com/nike4613/BS-Plugin-BuildTools/blob/master/AssemblyRenameStep/AssemblyRenameTask.cs) to see what kind of process works for this. Or you could just use [BS Build Tools](https://github.com/nike4613/BS-Plugin-BuildTools/).
 
 ## Debugging
 

@@ -8,16 +8,30 @@ public void OnActiveSceneChanged(Scene prevScene, Scene nextScene);
 public void OnSceneLoaded(Scene scene, LoadSceneMode sceneMode);
 public void OnSceneUnloaded(Scene scene);
 ```
-3. The inclusion of `public ModsaberModInfo ModInfo { get; }`. This allows your mod to tell IPA what to look for on [Modsaber](https://www.modsaber.org/) when trying to update it. Here is an example property definition: 
-```csharp
-public ModsaberModInfo ModInfo => new ModsaberModInfo
+3. There MUST be an embedded `manifest.json` in the same namespace as the main class. To embed a file in the assembly correctly, select `Build Action` -> `Embedded Resource` in the file properties in Visual Studio. ![](https://i.imgur.com/i9eyQgO.png) 
+
+Here is the manifest for BSIPA itself:
+```json
 {
-    InternalName = "exampleplugin",
-    CurrentVersion = "0.0.0"
-};
+  "$schema": "https://raw.githubusercontent.com/nike4613/ModSaber-MetadataFileSchema/master/Schema.json",
+  "author": "DaNike",
+  "description": "A mod loader specifically for Beat Saber.",
+  "gameVersion": "0.13.1",
+  "id": "beatsaber-ipa-reloaded",
+  "name": "BSIPA",
+  "version": "3.12.3",
+  "features": [
+    "define-feature(print, IPA.Loader.Features.PrintFeature)",
+    "define-feature(debug, IPA.Loader.Features.DebugFeature)",
+    "define-feature(warn, IPA.Loader.Features.WarnFeature)",
+    "define-feature(no-update, IPA.Loader.Features.NoUpdateFeature)",
+    "define-feature(add-in, IPA.Loader.Features.AddInFeature)",
+    "define-feature(init-injector, IPA.Loader.Features.InitInjectorFeature)"
+  ]
+}
 ```
 
-As of 3.12, `ModsaberModInfo` is deprecated. In order for a plugin written for BSIPA to be loaded, it must have an embedded `manifest.json` in the same namespace as the main mod class. The manifest must follow the schema defined [here](https://github.com/nike4613/ModSaber-MetadataFileSchema). There is an example definition in this repo at `IPA.Loader/Loader/manifest.json`. The manifest allows you to control the load order of your plugin, as well as utilize some load time `Feature`s. 
+The schema for these files is defined [here](https://github.com/nike4613/ModSaber-MetadataFileSchema). For any suggested changes to the schema, make a PR there.
 
 Your plugin can also ask for a `Logger`, `IModPrefs`, or `IConfigProvider` object by using them as types in the argument list for an `Init()` method. Ordering and name doesn't matter, and `Init()` can be omitted.
 
@@ -31,7 +45,7 @@ public void Init(object thisWillBeNull, Logger logger)
 ```
 Any unrecognized types will just be passed as their default value (given by `default(Type)`).
 
-As of 3.12, you can annotate an `IConfigProvider` with a `PreferAttribute` to specify the type of config to prefer. You can use it like 
+You can annotate an `IConfigProvider` with a `PreferAttribute` to specify the type of config to prefer. You can use it like 
 ```cs
 public void Init([Prefer("toml","json")]IConfigProvider config)
 ```
@@ -50,18 +64,6 @@ Take a look at [this file](https://github.com/nike4613/BeatSaber-IPA-Reloaded/bl
 
 ## Debugging
 
-### Before 3.12
-
-In `UserData/modprefs.ini`, after one run of BSIPA there will be an `[IPA]` section that looks something like this:
-```ini
-[IPA]
-PrintDebug=0
-DebugShowCallSource=0
-```
-When `PrintDebug` is `1`, all debug messages are printed to the console as well as logged. When `DebugShowCallSource` is `1`, any call to `Logger.Debug` (and NOT `Logger.Log(LogLevel.Debug, ...)`) will print and log the method that it was called from in addition to the message.
-
-### After 3.12
-
 BSIPA's config has moved to `UserData/Beat Saber IPA.json`. It should look something like this:
 ```json
 {
@@ -74,4 +76,4 @@ BSIPA's config has moved to `UserData/Beat Saber IPA.json`. It should look somet
 ```
 When `ShowDebug` is enabled, all Debug messages will be printed to the console. When `ShowCallSource` is enabled, any call to `Logger.Debug` (and NOT `Logger.Log(LogLevel.Debug, ...)`) will print and log the method that it was called from in addition to the message.
 
-In addition, if you provide the command line option `--mono-debug` you can enable the soft debugger, which you can attach to with MonoDevelop. With the addition of `--server` it acts as a ebigging server, instead of a client. `--debug` forces Mono to load debugging information, but not activate the debugger. For your code to be debuggable, it needs to have a PDB of the *same name*, just with `.dll` replaced with `.pdb`, and it needs to be in the portable PDB format.
+In addition, if you provide the command line option `--mono-debug` you can enable the soft debugger, which you can attach to with MonoDevelop or SDB. With the addition of `--server` it acts as a debugging server, instead of a client. `--debug` forces Mono to load debugging information, but not activate the debugger. For your code to be debuggable, it needs to have a PDB of the *same name*, just with `.dll` replaced with `.pdb`, and it needs to be in the portable PDB format.

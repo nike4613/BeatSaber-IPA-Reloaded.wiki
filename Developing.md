@@ -13,7 +13,7 @@ public void OnSceneUnloaded(Scene scene);
 Here is the manifest for BSIPA itself:
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/nike4613/ModSaber-MetadataFileSchema/master/Schema.json",
+  "$schema": "https://github.com/nike4613/BSIPA-MetadataFileSchema/master/Schema.json",
   "author": "DaNike",
   "description": "A mod loader specifically for Beat Saber.",
   "gameVersion": "0.13.1",
@@ -31,7 +31,7 @@ Here is the manifest for BSIPA itself:
 }
 ```
 
-The schema for these files is defined [here](https://github.com/nike4613/ModSaber-MetadataFileSchema). For any suggested changes to the schema, make a PR there.
+The schema for these files is defined [here](https://github.com/nike4613/BSIPA-MetadataFileSchema). For any suggested changes to the schema, make a PR there.
 
 Your plugin can also ask for a `Logger`, `IModPrefs`, or `IConfigProvider` object by using them as types in the argument list for an `Init()` method. Ordering and name doesn't matter, and `Init()` can be omitted.
 

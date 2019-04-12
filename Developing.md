@@ -56,6 +56,8 @@ This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic
 
 All third party libraries exist in the `Libs` folder, with a naming scheme of `assemblyName.version.dll`. This should be used by any plugins that want their own third-party libraries. Libraries may be put in subdirectories, however this is only recommended for additional modules that are part of your plugin, and not 3rd party libraries. Names must be unique among all subdirectories and the root. By including the version in the filename, it allows multiple plugins to use different versions of the libraries without conflicts. 
 
+After version 3.12.11, files may also be named `assemblyName.dll`, but one with a matching version will be preferred.
+
 Any native library should be placed in `Libs\Native` for it to be loaded correctly.
 
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 

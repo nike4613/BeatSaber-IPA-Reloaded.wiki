@@ -64,6 +64,8 @@ Take a look at [this file](https://github.com/nike4613/BS-Plugin-BuildTools/blob
 
 ## Debugging
 
+To show the console after version 3.12.10, give Beat Saber the launch option `--verbose`.
+
 BSIPA's config has moved to `UserData/Beat Saber IPA.json`. It should look something like this:
 ```json
 {

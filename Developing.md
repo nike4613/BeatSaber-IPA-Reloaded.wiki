@@ -13,7 +13,7 @@ public void OnSceneUnloaded(Scene scene);
 Here is the manifest for BSIPA itself:
 ```json
 {
-  "$schema": "https://github.com/nike4613/BSIPA-MetadataFileSchema/master/Schema.json",
+  "$schema": "https://github.com/beat-saber-modding-group/BSIPA-MetadataFileSchema/master/Schema.json",
   "author": "DaNike",
   "description": "A mod loader specifically for Beat Saber.",
   "gameVersion": "0.13.1",
@@ -31,7 +31,7 @@ Here is the manifest for BSIPA itself:
 }
 ```
 
-The schema for these files is defined [here](https://github.com/nike4613/BSIPA-MetadataFileSchema). For any suggested changes to the schema, make a PR there.
+The schema for these files is defined [here](https://github.com/beat-saber-modding-group/BSIPA-MetadataFileSchema). For any suggested changes to the schema, make a PR there.
 
 Your plugin can also ask for a `Logger`, `IModPrefs`, or `IConfigProvider` object by using them as types in the argument list for an `Init()` method. Ordering and name doesn't matter, and `Init()` can be omitted.
 
@@ -62,7 +62,7 @@ Any native library should be placed in `Libs\Native` for it to be loaded correct
 
 **THE VERSION MUST BE CORRECT OR THE LIBRARY WILL NOT LOAD!** 
 
-Take a look at [this file](https://github.com/nike4613/BS-Plugin-BuildTools/blob/master/AssemblyRenameStep/AssemblyRenameTask.cs) to see what kind of process works for this. Or you could just use [BS Build Tools](https://github.com/nike4613/BS-Plugin-BuildTools/).
+Take a look at [this file](https://github.com/beat-saber-modding-group/BS-Plugin-BuildTools/blob/master/AssemblyRenameStep/AssemblyRenameTask.cs) to see what kind of process works for this. Or you could just use [BS Build Tools](https://github.com/beat-saber-modding-group/BS-Plugin-BuildTools/).
 
 ## Debugging
 

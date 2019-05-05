@@ -13,21 +13,28 @@ public void OnSceneUnloaded(Scene scene);
 Here is the manifest for BSIPA itself:
 ```json
 {
-  "$schema": "https://github.com/beat-saber-modding-group/BSIPA-MetadataFileSchema/master/Schema.json",
+  "$schema": "https://raw.githubusercontent.com/beat-saber-modding-group/BSIPA-MetadataFileSchema/master/Schema.json",
   "author": "DaNike",
   "description": "A mod loader specifically for Beat Saber.",
-  "gameVersion": "0.13.1",
-  "id": "beatsaber-ipa-reloaded",
-  "name": "BSIPA",
-  "version": "3.12.3",
+  "gameVersion": "0.13.2",
+  "id": "BSIPA",
+  "name": "Beat Saber IPA",
+  "version": "3.12.15",
+  "icon": "IPA.icon.png",
   "features": [
     "define-feature(print, IPA.Loader.Features.PrintFeature)",
     "define-feature(debug, IPA.Loader.Features.DebugFeature)",
     "define-feature(warn, IPA.Loader.Features.WarnFeature)",
     "define-feature(no-update, IPA.Loader.Features.NoUpdateFeature)",
     "define-feature(add-in, IPA.Loader.Features.AddInFeature)",
-    "define-feature(init-injector, IPA.Loader.Features.InitInjectorFeature)"
-  ]
+    "define-feature(init-injector, IPA.Loader.Features.InitInjectorFeature)",
+    "define-feature(config-provider, IPA.Loader.Features.ConfigProviderFeature)"
+  ],
+  "links": {
+    "project-home": "https://github.com/beat-saber-modding-group/BeatSaber-IPA-Reloaded/wiki",
+    "project-source": "https://github.com/beat-saber-modding-group/BeatSaber-IPA-Reloaded",
+    "donate": "https://ko-fi.com/danike"
+  }
 }
 ```
 
@@ -50,6 +57,8 @@ You can annotate an `IConfigProvider` with a `PreferAttribute` to specify the ty
 public void Init([Prefer("toml","json")]IConfigProvider config)
 ```
 to prefer the config to be `toml`, but let it fall back to `json`. JSON is the default, so if none of the preferred types are registered, it will automatically fall back to JSON.
+
+As of 3.12.15, a parameter with type `PluginLoader.PluginMetadata` will be automatically filled with the current plugin's metadata.
 
 ### Additional Libraries
 This distro of IPA comes with [`Ionic.Zip`](https://www.nuget.org/packages/Ionic.Zip/), [`Newtonsoft.Json`](https://www.newtonsoft.com/json), [`Harmony`](https://github.com/pardeike/Harmony), [`SemVer`](https://github.com/adamreeve/semver.net), [`Mono.Cecil`](https://github.com/jbevain/cecil), as well as the Mono project's `I18N.dll` and `I18N.West.dll` to provide codepage 437, and `Microsoft.CSharp.dll`. 

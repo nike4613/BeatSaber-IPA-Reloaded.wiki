@@ -81,6 +81,11 @@ BSIPA's config has moved to `UserData/Beat Saber IPA.json`. It should look somet
 ```json
 {
   "Regenerate": false,
+  "ApplyAntiYeet": false,
+  "Updates": {
+    "AutoUpdate": true,
+    "AutoCheckUpdates": true
+  },
   "Debug": {
     "ShowCallSource": false,
     "ShowDebug": false

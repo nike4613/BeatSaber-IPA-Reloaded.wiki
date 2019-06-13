@@ -1,3 +1,5 @@
+Also take a look at the official documentation at <https://beat-saber-modding-group.github.io/BeatSaber-IPA-Reloaded/index.html>
+
 ## Developing for IPA
 This is quite similar to normal IPA (and supports standard IPA plugins, though not for long), however it is recommended that you inherit `IBeatSaberPlugin` instead of `IPlugin` and `IEnhancedBeatSaberPlugin` instead of `IEnhancedPlugin`. This variant sports a couple of changes.
 
